@@ -15,8 +15,19 @@ class OrderListComponent {
      * @param {Function} onOrderSelect - 订单选中时的回调函数
      */
     constructor(containerId, onOrderSelect) {
+        console.log(`[OrderListComponent] 正在初始化，容器ID: ${containerId}`);
+        
         // 保存容器元素
         this.container = document.getElementById(containerId);
+        
+        // 检查容器是否存在
+        if (!this.container) {
+            console.error(`[OrderListComponent] 错误: 找不到容器元素，ID: ${containerId}`);
+            console.error('[OrderListComponent] 请确保 HTML 中有一个元素的 id="order-list-container"');
+            return;
+        }
+        
+        console.log(`[OrderListComponent] 找到容器元素:`, this.container);
         
         // 保存回调函数（当选中订单时调用）
         this.onOrderSelect = onOrderSelect;
@@ -36,14 +47,36 @@ class OrderListComponent {
      * 渲染初始UI并绑定事件
      */
     init() {
-        // 先渲染基本结构（标签栏和列表容器）
-        this.renderBasicStructure();
+        console.log('[OrderListComponent] 开始初始化组件...');
         
-        // 绑定标签切换事件
-        this.bindTabEvents();
-        
-        // 加载并渲染订单列表
-        this.refreshList();
+        try {
+            // 检查 MockData 是否可用
+            if (typeof MockData === 'undefined') {
+                console.error('[OrderListComponent] 错误: MockData 未定义！');
+                console.error('[OrderListComponent] 请确保 mockData.js 在 OrderListComponent.js 之前加载');
+                return;
+            }
+            
+            console.log('[OrderListComponent] MockData 可用，数据数量:', MockData.getAllOrders().length);
+            
+            // 先渲染基本结构（标签栏和列表容器）
+            console.log('[OrderListComponent] 渲染基本结构...');
+            this.renderBasicStructure();
+            
+            // 绑定标签切换事件
+            console.log('[OrderListComponent] 绑定标签切换事件...');
+            this.bindTabEvents();
+            
+            // 加载并渲染订单列表
+            console.log('[OrderListComponent] 渲染订单列表...');
+            this.refreshList();
+            
+            console.log('[OrderListComponent] ✅ 组件初始化完成！');
+        } catch (error) {
+            console.error('[OrderListComponent] ❌ 初始化失败:', error);
+            console.error('[OrderListComponent] 错误信息:', error.message);
+            console.error('[OrderListComponent] 错误堆栈:', error.stack);
+        }
     }
 
     /**
