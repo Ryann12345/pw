@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>游戏陪玩订单质检后台</title>
+    
+    <!-- 引入样式文件 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 页面容器 -->
+    <div class="page-container">
+        
+        <!-- 头部导航栏 -->
+        <header class="header">
+            <h1>🎮 游戏陪玩订单质检后台</h1>
+            <div class="subtitle">质检订单 · 保障服务质量</div>
+        </header>
+        
+        <!-- 主要内容区域（左右分栏） -->
+        <main class="main-content">
+            
+            <!-- 左侧：订单列表区域 -->
+            <aside class="order-list-container" id="order-list-container">
+                <!-- OrderListComponent 组件会渲染到这里 -->
+            </aside>
+            
+            <!-- 右侧：订单详情区域 -->
+            <section class="order-detail-container" id="order-detail-container">
+                <!-- OrderDetailComponent 组件会渲染到这里 -->
+            </section>
+        </main>
+    </div>
+    
+    <!-- ============================================
+         JavaScript 文件引入顺序说明：
+         1. mockData.js - 假数据（其他文件需要用到）
+         2. OrderListComponent.js - 订单列表组件
+         3. OrderDetailComponent.js - 订单详情组件
+         4. app.js - 主应用逻辑（整合所有组件）
+         ============================================ -->
+    
+    <!-- 1. 假数据文件 -->
+    <script src="mockData.js"></script>
+    
+    <!-- 2. 订单列表组件 -->
+    <script src="OrderListComponent.js"></script>
+    
+    <!-- 3. 订单详情组件 -->
+    <script src="OrderDetailComponent.js"></script>
+    
+    <!-- 4. 主应用逻辑 -->
+    <script src="app.js"></script>
+</body>
+</html>
