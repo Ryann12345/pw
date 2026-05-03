@@ -15,8 +15,19 @@ class OrderDetailComponent {
      * @param {Function} onSubmit - 提交质检时的回调函数
      */
     constructor(containerId, onSubmit) {
+        console.log(`[OrderDetailComponent] 正在初始化，容器ID: ${containerId}`);
+        
         // 保存容器元素
         this.container = document.getElementById(containerId);
+        
+        // 检查容器是否存在
+        if (!this.container) {
+            console.error(`[OrderDetailComponent] 错误: 找不到容器元素，ID: ${containerId}`);
+            console.error('[OrderDetailComponent] 请确保 HTML 中有一个元素的 id="order-detail-container"');
+            return;
+        }
+        
+        console.log(`[OrderDetailComponent] 找到容器元素:`, this.container);
         
         // 保存提交回调函数
         this.onSubmit = onSubmit;
@@ -45,8 +56,19 @@ class OrderDetailComponent {
      * 渲染空状态UI
      */
     init() {
-        // 初始状态显示"请选择订单"提示
-        this.renderEmptyState();
+        console.log('[OrderDetailComponent] 开始初始化组件...');
+        
+        try {
+            // 初始状态显示"请选择订单"提示
+            console.log('[OrderDetailComponent] 渲染空状态...');
+            this.renderEmptyState();
+            
+            console.log('[OrderDetailComponent] ✅ 组件初始化完成！');
+        } catch (error) {
+            console.error('[OrderDetailComponent] ❌ 初始化失败:', error);
+            console.error('[OrderDetailComponent] 错误信息:', error.message);
+            console.error('[OrderDetailComponent] 错误堆栈:', error.stack);
+        }
     }
 
     /**
